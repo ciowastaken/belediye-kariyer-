@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Başiskele Belediyesi Kariyer Platformu - Mesajlar</title>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+    <style>
+        /* CSS Değişkenleri */
+        :root {
+            --primary-color: #005792;
+            --primary-dark: #003d66;
+            --light-blue: #e0f0ff;
+            --scrolled-nav-link: #5098f6;
+            --shadow-light: rgba(0,0,0,0.1);
+            --shadow-medium: rgba(0,0,0,0.15);
+            --shadow-heavy: rgba(0,87,146,0.25);
+            --border-color: #e1e1e1;
+            --text-color: #222;
+            --text-secondary: #495057;
+            --text-muted: #6c757d;
+            --button-text-color: white;
+            --message-sent-bg: linear-gradient(135deg, #007bff, #0056b3);
+            --message-received-bg: linear-gradient(135deg, #e5e5ea, #d0d0d5);
+        }
+
+        /* Global & Body */
+        body {
+            padding-top: 60px;
+            background-color: var(--light-blue);
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            line-height: 1.5;
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Arka Plan İkonları */
+        .bg-icons-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .bg-icons-container i {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(0, 0, 128, 0.5);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh) scale(0.8); opacity: 0.4; }
+            to   { transform: translateY(-20vh) scale(1.2); opacity: 1; }
+        }
+
+        /* Her bir ikon için farklı animasyon özellikleri */
+        .bg-icons-container i:nth-child(1) { left: 5%; animation-duration: 25s; animation-delay: 0s; font-size: 2.2rem; }
+        .bg-icons-container i:nth-child(2) { left: 15%; animation-duration: 20s; animation-delay: 0s; font-size: 1.8rem; }
+        .bg-icons-container i:nth-child(3) { left: 25%; animation-duration: 30s; animation-delay: 0s; font-size: 2.5rem; }
+        .bg-icons-container i:nth-child(4) { left: 35%; animation-duration: 22s; animation-delay: 0s; font-size: 1.9rem; }
+        .bg-icons-container i:nth-child(5) { left: 45%; animation-duration: 28s; animation-delay: 0s; font-size: 2.1rem; }
+        .bg-icons-container i:nth-child(6) { left: 55%; animation-duration: 26s; animation-delay: 0s; font-size: 2.3rem; }
+        .bg-icons-container i:nth-child(7) { left: 65%; animation-duration: 19s; animation-delay: 0s; font-size: 1.7rem; }
+        .bg-icons-container i:nth-child(8) { left: 75%; animation-duration: 32s; animation-delay: 0s; font-size: 2.4rem; }
+        .bg-icons-container i:nth-child(9) { left: 85%; animation-duration: 21s; animation-delay: 0s; font-size: 2.0rem; }
+        .bg-icons-container i:nth-child(10) { left: 95%; animation-duration: 29s; animation-delay: 0s; font-size: 2.6rem; }
+        .bg-icons-container i:nth-child(11) { left: 10%; animation-duration: 23s; animation-delay: 0s; font-size: 1.6rem; }
+        .bg-icons-container i:nth-child(12) { left: 30%; animation-duration: 27s; animation-delay: 0s; font-size: 2.0rem; }
+        .bg-icons-container i:nth-child(13) { left: 50%; animation-duration: 20s; animation-delay: 0s; font-size: 1.9rem; }
+        .bg-icons-container i:nth-child(14) { left: 70%; animation-duration: 31s; animation-delay: 0s; font-size: 2.2rem; }
+        .bg-icons-container i:nth-child(15) { left: 90%; animation-duration: 24s; animation-delay: 0s; font-size: 1.8rem; }
+        .bg-icons-container i:nth-child(16) { left: 20%; animation-duration: 26s; animation-delay: 0s; font-size: 2.1rem; }
+        .bg-icons-container i:nth-child(17) { left: 40%; animation-duration: 18s; animation-delay: 0s; font-size: 1.7rem; }
+        .bg-icons-container i:nth-child(18) { left: 60%; animation-duration: 33s; animation-delay: 0s; font-size: 2.4rem; }
+        .bg-icons-container i:nth-child(19) { left: 80%; animation-duration: 22s; animation-delay: 0s; font-size: 2.0rem; }
+        .bg-icons-container i:nth-child(20) { left: 0%; animation-duration: 27s; animation-delay: 0s; font-size: 2.3rem; }
+        .bg-icons-container i:nth-child(21) { left: 12%; animation-duration: 24s; animation-delay: 0s; font-size: 2rem; }
+        .bg-icons-container i:nth-child(22) { left: 28%; animation-duration: 29s; animation-delay: 0s; font-size: 1.8rem; }
+        .bg-icons-container i:nth-child(23) { left: 48%; animation-duration: 21s; animation-delay: 0s; font-size: 2.2rem; }
+
+        /* Navbar */
+        .navbar-custom {
+            position: fixed; top: 0; width: 100%;
+            background: transparent;
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
+            z-index: 1000;
+        }
+        .navbar-custom.scrolled {
+            background: var(--light-blue);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px var(--shadow-light);
+        }
+        .navbar-custom .nav-link {
+            position: relative;
+            color: var(--primary-color);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .navbar-custom .nav-link::after {
+            content: ''; position: absolute;
+            bottom: 0; left: 50%;
+            width: 0; height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+        .navbar-custom .nav-link:hover {
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        .navbar-custom .nav-link:hover::after { width: 100%; left: 0; }
+        .navbar-custom .nav-item { opacity: 0; animation: fadeInDown 0.5s ease forwards; }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .navbar-custom .nav-item:nth-child(1) { animation-delay: 0.1s; }
+        .navbar-custom .nav-item:nth-child(2) { animation-delay: 0.2s; }
+        .navbar-custom .nav-item:nth-child(3) { animation-delay: 0.3s; }
+        .navbar-custom .nav-item:nth-child(4) { animation-delay: 0.4s; }
+        .navbar-nav .nav-link.active { color: var(--primary-dark) !important; font-weight: 700; }
+        .navbar-nav .nav-link.active::after { background-color: var(--primary-dark) !important; }
+
+        .navbar-custom.scrolled .nav-link { color: var(--scrolled-nav-link) !important; }
+        .navbar-custom.scrolled .nav-link:hover,
+        .navbar-custom.scrolled .nav-link.active { color: #e4dcdc !important; }
+        .navbar-custom.scrolled .nav-link::after { background-color: #fff !important; }
+        .navbar-custom.scrolled .navbar-nav .nav-link.active { color: var(--scrolled-nav-link) !important; }
+        /* Bildirim Kutusu CSS */
+        .notification-dropdown {
+            position: relative;
+            display: flex; /* Butonu ortalamak için */
+            align-items: center; /* Dikeyde ortalamak için */
+            margin-left: 15px; /* Diğer menü öğelerinden biraz boşluk bırakmak için */
+        }
+
+        .notification-button {
+            background: none;
+            border: none;
+            color: var(--primary-color); /* Varsayılan renk */
+            font-size: 1.5rem; /* Zil ikon boyutu */
+            cursor: pointer;
+            position: relative;
+            padding: 5px 10px;
+            border-radius: 50%; /* Yuvarlak hale getirmek için */
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-button:hover {
+            color: var(--primary-dark);
+            background-color: rgba(0, 87, 146, 0.1);
+            transform: scale(1.1);
+        }
+
+        .notification-button:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 87, 146, 0.2);
+        }
+
+        .notification-button .badge {
+            position: absolute;
+            top: 0px; /* Zil ikonunun üzerine gelmesi için */
+            right: 0px; /* Zil ikonunun üzerine gelmesi için */
+            padding: 0.3em 0.6em;
+            border-radius: 50%;
+            background-color: #dc3545; /* Kırmızı renk */
+            color: white;
+            font-size: 0.7em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            transform: translate(50%, -50%); /* Tamamen dışarıya taşımak için */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .notification-content {
+            display: none; /* Varsayılan olarak gizli */
+            position: absolute;
+            top: 100%; /* Butonun hemen altında başlar */
+            right: 0; /* Sağ tarafa hizalı */
+            background-color: #fefefe;
+            min-width: 300px;
+            max-width: 350px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            z-index: 1001; /* Navbar'dan daha yüksek */
+            margin-top: 10px;
+            border: 1px solid var(--border-color);
+            overflow: hidden; /* İçerik taşmasını engellemek için */
+            animation: slideInDown 0.3s ease-out forwards;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .notification-content.show {
+            display: block; /* Gösterildiğinde görünür */
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: var(--primary-dark);
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .notification-header button {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .notification-header button:hover {
+            background-color: rgba(255,255,255,0.2);
+            border-color: white;
+        }
+
+        .notification-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 250px; /* Maksimum yükseklik belirleyerek kaydırma çubuğu ekler */
+            overflow-y: auto;
+            background-color: #fdfdfd;
+        }
+
+        .notification-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .notification-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .notification-list::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 3px;
+        }
+
+        .notification-list::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .notification-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-item.unread {
+            background-color: var(--light-blue); /* Okunmamış bildirimler için */
+            font-weight: 500;
+        }
+
+        .notification-item:hover {
+            background-color: #e9f5ff;
+        }
+
+        .notification-item .icon {
+            font-size: 1.2em;
+            color: var(--primary-color);
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .notification-item .details {
+            flex-grow: 1;
+        }
+
+        .notification-item .title {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 3px;
+            line-height: 1.3;
+        }
+
+        .notification-item .message-text {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .notification-item .time-ago {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .no-notifications {
+            padding: 20px 15px;
+            text-align: center;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .notification-footer {
+            padding: 10px 15px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            background-color: #f0f7ff;
+        }
+
+        .notification-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .notification-footer a:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        /* Scrolled Navbar ile bildirim butonu renk uyumu */
+        .navbar-custom.scrolled .notification-button {
+            color: #e4dcdc !important; /* Scrolled olduğunda buton rengi */
+        }
+
+        .navbar-custom.scrolled .notification-button:hover {
+            color: #fff !important; /* Scrolled olduğunda hover rengi */
+            background-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* Main content area */
+        main {
+            flex-grow: 1;
+            padding: 20px;
+            color: var(--text-color);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sohbet uygulaması */
+        .chat-app {
+            max-width: 1000px;
+            height: 600px;
+            margin: 20px auto;
+            display: flex;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #ffffff, #f0f7ff);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: none;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contacts-list {
+            width: 30%;
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            background: #f7faff;
+            padding: 10px 0;
+        }
+
+        .contacts-list::-webkit-scrollbar { width: 8px; }
+        .contacts-list::-webkit-scrollbar-track { background: #f1f1f1; }
+        .contacts-list::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        .contacts-list::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        .contact-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item:hover {
+            background-color: #e6f2ff;
+            transform: translateX(5px);
+        }
+
+        .contact-item.active {
+            background-color: #d0e7ff;
+            font-weight: 600;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+        }
+
+        .contact-item .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--button-text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .contact-item .details {
+            flex-grow: 1;
+        }
+
+        .contact-item .name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 2px;
+        }
+
+        .contact-item .preview {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex; /* Added for typing indicator */
+            align-items: center; /* Added for typing indicator */
+            gap: 5px; /* Added for typing indicator */
+        }
+
+        /* Typing indicator for contact list */
+        .contact-item .typing-indicator-dot {
+            width: 5px;
+            height: 5px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: inline-block;
+            opacity: 0;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+        .contact-item .typing-indicator-dot:nth-child(2) { animation-delay: 0.2s; }
+        .contact-item .typing-indicator-dot:nth-child(3) { animation-delay: 0.4s; }
+        .contact-item .typing-indicator-dot.active { opacity: 1; } /* For showing the dots */
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+            40% { transform: scale(1.0); opacity: 1; }
+        }
+
+        .chat-window {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #f0f7ff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        #chat-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--button-text-color);
+            font-weight: bold;
+            font-size: 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        #chat-name {
+            flex-grow: 1;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Profesyonel Buton Stillendirmesi */
+        .header-buttons button {
+            margin-left: 10px;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 25px;
+            background-color: var(--primary-color);
+            color: var(--button-text-color);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 8px rgba(0, 87, 146, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-buttons button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0, 87, 146, 0.25);
+        }
+
+        .header-buttons button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 87, 146, 0.2);
+        }
+
+        #messages-box {
+            flex-grow: 1;
+            padding: 15px;
+            background: #f7faff;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scroll-behavior: smooth;
+        }
+
+        #messages-box::-webkit-scrollbar { width: 8px; }
+        #messages-box::-webkit-scrollbar-track { background: #f1f1f1; }
+        #messages-box::-webkit-scrollbar-thumb { background: #888; border-radius: 4px; }
+        #messages-box::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        .message {
+            max-width: 70%;
+            margin-bottom: 8px;
+            padding: 12px 18px;
+            border-radius: 25px;
+            position: relative;
+            word-wrap: break-word;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            animation: fadeIn 0.3s ease-out;
+            transform-origin: bottom;
+            display: flex; /* For read status */
+            flex-direction: column; /* For read status positioning */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .message.sent {
+            background: var(--message-sent-bg);
+            color: var(--button-text-color);
+            align-self: flex-end;
+            border-bottom-right-radius: 8px;
+            margin-left: auto;
+        }
+
+        .message.received {
+            background: var(--message-received-bg);
+            color: black;
+            align-self: flex-start;
+            border-bottom-left-radius: 8px;
+            margin-right: auto;
+        }
+
+        .message .time {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 5px;
+            text-align: right;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .message.received .time {
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        /* Message status (read/sent) */
+        .message-status {
+            font-size: 0.7rem;
+            margin-top: 3px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 3px;
+            color: rgba(255, 255, 255, 0.7); /* Default for sent messages */
+        }
+
+        .message.received .message-status {
+            color: rgba(0, 0, 0, 0.4); /* For received messages */
+            justify-content: flex-start; /* Align to left for received */
+        }
+
+        .message-status i.fa-check {
+            font-size: 0.6em; /* Smaller checkmark */
+        }
+        .message-status i.fa-check-double {
+            font-size: 0.8em; /* Slightly larger double checkmark */
+            color: #87ceeb; /* Light blue for read */
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            background-color: #f0f7ff;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .file-upload-button {
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .file-upload-button:hover {
+            color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        #message-input {
+            flex-grow: 1;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        #message-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 87, 146, 0.2);
+        }
+
+        #send-button {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            color: var(--button-text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        #send-button:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .no-contact-selected {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .no-contact-selected i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        /* Chat typing indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            padding: 5px 15px;
+            background-color: #f0f7ff;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .typing-indicator.active {
+            opacity: 1;
+        }
+
+        .typing-indicator span {
+            margin-left: 5px;
+        }
+
+        .typing-indicator .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: bubbleBounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-indicator .dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bubbleBounce {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+        }
+
+        @media (max-width: 768px) {
+            .chat-app {
+                flex-direction: column;
+                height: 90vh;
+                margin: 10px auto;
+            }
+
+            .contacts-list {
+                width: 100%;
+                height: 120px;
+                display: flex;
+                overflow-x: auto;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 5px 0;
+            }
+
+            .contacts-list::-webkit-scrollbar {
+                height: 8px;
+                width: 0;
+            }
+            .contacts-list::-webkit-scrollbar-thumb {
+                background: #888;
+                border-radius: 4px;
+            }
+
+            .contact-item {
+                min-width: 120px;
+                flex-shrink: 0;
+                border-bottom: none;
+                border-right: 1px solid #ddd;
+                padding: 10px 15px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-item:last-child {
+                border-right: none;
+            }
+
+            .contact-item.active {
+                border-left: none;
+                border-bottom: 3px solid var(--primary-color);
+                padding-left: 15px;
+                padding-bottom: 7px;
+            }
+
+            .contact-item .details {
+                text-align: center;
+            }
+
+            .contact-item .avatar {
+                margin-bottom: 5px;
+            }
+
+            .chat-window {
+                flex-grow: 1;
+            }
+
+            .header-buttons button {
+                padding: 5px 8px;
+                font-size: 0.8rem;
+                gap: 3px;
+            }
+
+            .header-buttons button i {
+                font-size: 0.8rem;
+            }
+
+            .bg-icons-container i {
+                font-size: 1.5rem;
+            }
+            
+            /* Mobil görünümde bildirim kutusunun konumu */
+            .notification-dropdown {
+                position: static; /* Mobil'de statik konuma geri dön */
+                margin-left: 0;
+                width: 100%;
+                display: block; /* Expand edildiğinde blok olarak görünmeli */
+                text-align: center;
+                border-top: 1px solid rgba(0,0,0,0.1);
+                padding-top: 10px;
+            }
+            .notification-button {
+                margin: 0 auto; /* Butonu ortala */
+            }
+            .notification-content {
+                position: static; /* Mobil'de statik konuma geri dön */
+                width: 100%;
+                max-width: unset; /* Mobil'de genişliği kısıtlama */
+                left: 0;
+                right: 0;
+                margin-top: 10px;
+                border-radius: 0;
+                box-shadow: none;
+                animation: none; /* Mobil'de animasyonu kaldır */
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark); color: #ffffff;
+            padding: 40px 0 20px; font-size: 0.9rem;
+            margin-top: auto;
+            position: relative;
+            z-index: 1;
+        }
+        .footer-section { margin-bottom: 20px; }
+        .footer-section h5 {
+            color: #fff; font-weight: 700; margin-bottom: 15px;
+            padding-bottom: 10px; border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .footer-section ul { padding-left: 0; list-style: none; }
+        .footer-section ul li { margin-bottom: 8px; }
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.85); transition: color 0.2s ease; text-decoration: none;
+        }
+        .footer-section a:hover { color: #a0cfff; text-decoration: underline; }
+        .footer-bottom {
+            padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.15);
+            text-align: center;
+        }
+        .footer-logo { width: 180px; margin-bottom: 15px; }
+        .social-media-links {
+            margin-top: 15px; display: flex; justify-content: center; gap: 15px;
+        }
+        .social-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1); color: white; font-size: 18px;
+            transition: all 0.3s ease; text-decoration: none;
+        }
+        .social-icon:hover {
+            transform: translateY(-5px) rotate(10deg) scale(1.1);
+            background: white; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .social-icon.facebook:hover { color: #1877f2; }
+        .social-icon.twitter:hover { color: #1da1f2; }
+        .social-icon.instagram:hover { color: #c13584; }
+        .social-icon.youtube:hover { color: #ff0000; }
+    </style>
+</head>
+<body>
+    <div class="bg-icons-container">
+        <i class="fas fa-briefcase"></i>
+        <i class="fas fa-comments"></i>
+        <i class="fas fa-users"></i>
+        <i class="fas fa-chart-line"></i>
+        <i class="fas fa-handshake"></i>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="https://www.upload.ee/image/18370090/bblogo.png" alt="Başiskele Belediyesi Logo" height="60">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Anasayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ilanlar.html">İlanlar</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="mesajlar.html">Mesajlar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+                    <li class="nav-item notification-dropdown">
+                        <button class="notification-button" id="notificationButton" aria-expanded="false" aria-haspopup="true">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge" id="notificationCountBadge" style="display: none;">0</span>
+                        </button>
+                        <div class="notification-content" id="notificationDropdown">
+                            <div class="notification-header">
+                                <span>Bildirimler</span>
+                                <button id="markAllAsRead">Tümünü Oku</button>
+                            </div>
+                            <ul class="notification-list" id="notificationList">
+                                <!-- Bildirimler buraya eklenecek -->
+                            </ul>
+                            <div class="notification-footer">
+                                <a href="#">Tüm Bildirimleri Gör</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <main>
+        <div class="chat-app">
+
+
+            
+            <div class="contacts-list" id="contacts-container">
+                </div>
+
+            <div class="chat-window">
+                <div class="chat-header">
+                    <div id="chat-avatar"></div>
+                    <div id="chat-name"></div>
+                    
+                </div>
+
+                <div id="messages-box">
+                    <div class="no-contact-selected">
+                        <i class="fas fa-inbox"></i>
+                        <p>Başlamak için soldan bir sohbet seçin veya kişi listesi boş.</p>
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="chat-typing-indicator">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <span>yazıyor...</span>
+                </div>
+
+                <div class="chat-input-area">
+                    <label for="file-input" class="file-upload-button" title="Dosya Ekle">
+                        <i class="fas fa-plus-circle"></i>
+                    </label>
+                    <input type="file" id="file-input" style="display: none;" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" />
+                    <input id="message-input" type="text" placeholder="Mesajınızı yazın..." autocomplete="off" />
+                    <button id="send-button" title="Gönder"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-4 footer-section d-flex flex-column align-items-center">
+                    <img src="https://www.upload.ee/image/18370090/bblogo.png" alt="Başiskele Belediyesi Logo" class="footer-logo" width="180" />
+                    <p>Serdar, Selahattin Eyyubi Cd. No:1, 41190 Başiskele/Kocaeli</p>
+                    <p>Tel: 444 4110</p>
+                    <p>Email: info@basiskele.bel.tr</p>
+                    <p>Çalışma Saatleri: Hafta içi 08:30 - 17:30</p>
+                </div>
+                <div class="col-md-4 footer-section">
+                    <h5>Hızlı Bağlantılar</h5>
+                    <ul>
+                        <li><a href="index.html">Anasayfa</a></li>
+                        <li><a href="ilanlar.html">İlanlar</a></li>
+                        <li><a href="mesajlar.html">Mesajlar</a></li>
+                        <li><a href="iletisim.html">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 footer-section">
+                    <h5>Sosyal Medya</h5>
+                    <div class="social-media-links">
+                        <a href="https://www.facebook.com/basiskelebld" target="_blank" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/basiskelebel" target="_blank" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/basiskelebel/" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@Basiskelebelediye" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom mt-3">
+                <p class="mb-0">© 2025 Başiskele Belediyesi Kariyer Platformu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/messages.js"></script>
+</body>
+</html>

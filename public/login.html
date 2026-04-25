@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Seçimi | Başiskele Belediyesi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px; /* Küçük ekranlarda içeriğin sıkışmasını önle */
+            flex-direction: column; /* Mesaj ve kartların alt alta gelmesi için */
+        }
+
+
+        
+        .login-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px; /* Kartın maksimum genişliği */
+        }
+        .login-card h2 {
+            margin-bottom: 30px;
+            text-align: center;
+            color: #333;
+        }
+        .btn-custom {
+            background-color: #005792;
+            border-color: #005792;
+        }
+        .btn-custom:hover {
+            background-color: #003d66;
+            border-color: #003d66;
+        }
+        /* Hata/Bilgi Mesajı Stilleri */
+        .general-message {
+            display: none; /* Başlangıçta gizli */
+            margin-bottom: 20px; /* Karttan üstte boşluk */
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            width: 100%;
+            max-width: 400px; /* Kartla aynı genişlikte */
+        }
+        .general-message.danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .general-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .modal-header {
+            background-color: #005792;
+            color: white;
+            border-bottom: 1px solid #003d66;
+        }
+        .modal-header .btn-close {
+            filter: invert(1); /* Kapatma ikonunu beyaz yap */
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex flex-column align-items-center">
+        <!-- Genel Hata/Bilgi Mesajı Alanı -->
+        <div id="generalMessage" class="general-message hidden"></div>
+
+        <!-- Ana Giriş Bölümü (Kullanıcı Girişi) -->
+        <div class="login-card">
+            <h2>Giriş Yap</h2>
+            <form id="mainLoginForm">
+                <div class="mb-3">
+                    <label for="userEmail" class="form-label">Email Adresi</label>
+                    <input type="email" id="userEmail" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="userPassword" class="form-label">Şifre</label>
+                    <input type="password" id="userPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 btn-custom">Giriş Yap</button>
+            </form>
+            <hr class="my-4">
+            <!-- Yetkili Girişi Butonu -->
+            <button type="button" class="btn btn-secondary w-100" id="showAdminLoginModalBtn">
+                Yetkili Girişi
+            </button>
+        </div>
+    </div>
+
+    <!-- Yetkili (Admin) Giriş Modalı -->
+    <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-labelledby="adminLoginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="adminLoginModalLabel">Yetkili Girişi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="adminLoginFormModal">
+                        <div class="mb-3">
+                            <label for="adminModalEmail" class="form-label">Email Adresi</label>
+                            <input type="email" id="adminModalEmail" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="adminModalPassword" class="form-label">Şifre</label>
+                            <input type="password" id="adminModalPassword" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-custom">Giriş Yap</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- admin.js dosyasını bir ES modülü olarak bağlayın -->
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
